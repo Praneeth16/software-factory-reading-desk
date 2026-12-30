@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e6e3ff;color:#181637;font:18px system-ui}main{width:min(92%,800px);margin:10vh auto}h1{font:clamp(44px,8vw,96px)/1 Georgia;letter-spacing:-.065em;margin:0 0 40px}label,output{font-weight:600}textarea{margin:14px 0;width:100%;display:block;height:40vh;padding:24px;color:inherit;font:22px/1.55 Georgia;border:1px solid #8a85ad;background:#fff;border-radius:6px}output{display:block;text-align:right}
+</style>
+<main>
+<h1>Reading <em>desk</em></h1>
+<label for="draft">Paste your draft</label>
+<textarea id="draft" placeholder="Start typing here…"></textarea>
+<output for="draft" aria-live="polite"></output>
+</main>
+<script type="module">
+import {summary} from './stats.mjs';
+const draft = document.querySelector('textarea');
+const update = () => document.querySelector('output').textContent = summary(draft.value);
+draft.addEventListener('input', update);
+update();
+</script>
+</html>

@@ -1,0 +1,4 @@
+Read ticket.md and inspect docs/ and test/.
+Name the files to change. Map each requirement
+to a test. Flag any missing decisions.
+Return a short plan. Do not edit files.

@@ -1,0 +1,5 @@
+Read ticket.md, git diff HEAD and tests.log.
+Find a case that could break the change.
+Check scope and test coverage. Never edit.
+Reply only PASS if every requirement holds.
+Else reply BLOCK with a case and a fix.

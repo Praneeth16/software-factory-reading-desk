@@ -1,0 +1,5 @@
+Read ticket.md and plan.md. Implement the
+smallest change that meets the ticket.
+Only edit existing files in docs/ and test/.
+Add tests. Keep existing checks intact.
+Do not commit, push or deploy.
