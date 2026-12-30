@@ -1,0 +1,21 @@
+name: Verify Reading Desk on a second runner
+on:
+  push:
+    branches: [verify/reading-time]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-slim
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: 9bf730385726a33a0d824ad02bf664cb7c58dfde
+          persist-credentials: false
+      - name: Verify the exact head of PR 2
+        run: test "$(git rev-parse HEAD)" = "9bf730385726a33a0d824ad02bf664cb7c58dfde"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node --test
