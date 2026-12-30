@@ -4,5 +4,6 @@ export function wordCount(text) {
 
 export function summary(text) {
   const words = wordCount(text);
-  return words + (words === 1 ? ' word' : ' words');
+  const minutes = Math.ceil(words / 200);
+  return `${words} ${words === 1 ? 'word' : 'words'} · ${minutes} min`;
 }
